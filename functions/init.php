@@ -1,6 +1,6 @@
 <?php
 // // Définition du textdomain
-	load_theme_textdomain( 'romaingranai' );
+	load_theme_textdomain( 'lab-romaingranai' );
 
 // Gestion du <title> par WP
 	add_theme_support( 'title-tag' );
@@ -23,13 +23,15 @@ function wpc_mime_types($mimes) {
 }
 add_filter('upload_mimes', 'wpc_mime_types');
 
-// ACF - Activation des Options Page
-if( function_exists('acf_add_options_page') ) {
-	acf_add_options_page(array(
-		'page_title' 	=> 'Theme options',
-		'menu_title'	=> 'Theme options',
-		'menu_slug' 	=> 'theme-general-settings',
-		'capability'	=> 'edit_posts',
-		'redirect'		=> false
-	));
-}
+add_action('acf/init', function () {
+	// ACF - Activation des Options Page
+	if( function_exists('acf_add_options_page') ) {
+		acf_add_options_page(array(
+			'page_title' 	=> 'Theme options',
+			'menu_title'	=> 'Theme options',
+			'menu_slug' 	=> 'theme-general-settings',
+			'capability'	=> 'edit_posts',
+			'redirect'		=> false
+		));
+	}
+});

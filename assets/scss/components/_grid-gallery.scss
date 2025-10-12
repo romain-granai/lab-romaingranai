@@ -2,15 +2,20 @@ body {
     overflow: hidden;
 }
 
-.grid-gallery { position: relative; overflow: hidden; }
-.grid-gallery__content-wrapper { position: absolute; }
-.grid-gallery__scroll-content { position: absolute; }
+// .grid-gallery { position: relative; overflow: hidden; }
+// .grid-gallery__content-wrapper { position: absolute; }
+// .grid-gallery__scroll-content { position: absolute; }
 
 .grid-gallery {
+    position: relative;
     grid-area: 1/1/2/2;
     width: 100vw;
     height: 100vh;
     overflow: hidden;
+    
+    &--not-ready {
+        pointer-events: none;
+    }
 }
 
 .grid-gallery__content-wrapper {
@@ -40,16 +45,38 @@ body {
     align-items: start;
     // background-color: white;
     width: 22.5vw;
+    width: clamp(350px, 22.5vw, 700px);
     height: 22.5vh;
-    padding: 10rem 0 0 10rem;
+    height: clamp(200px, 22.5vh, 500px);
+    padding: clamp(4rem, 4vw, 10rem) 0 0 clamp(4rem, 4vw, 10rem);
     // aspect-ratio: 16/9;
     // outline: 0.5px solid black;
-    font-size: 1.2rem;
-    line-height: .8em;
+    font-size: 1.5rem;
+    font-size: clamp(1.2rem, 1vw, 1.5rem);
+    line-height: 1.3em;
 
     h2 {
         margin: 0;
         font-weight: normal;
         font-size: 1em;
     }
+
+    p {
+        margin: 0;
+    }
+}
+
+.grid-gallery__item__title {
+    position: relative;
+
+    &:before {
+        content: attr(data-i);
+        position: absolute;
+        top: 0;
+        right: 100%;
+    }
+}
+
+.grid-gallery__img {
+    display: none;
 }

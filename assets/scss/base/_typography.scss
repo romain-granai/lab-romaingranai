@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap');
 
 * {
     box-sizing: border-box;
@@ -13,7 +14,9 @@ html {
 }
 
 body {
-    font-family: $font-text;
+    // font-family: $font-text;
+    font-family: "Azeret Mono", monospace;
+    font-weight: 200;
     // @include fs-sm;
     line-height: 1.25;
     letter-spacing: unset;
@@ -21,6 +24,7 @@ body {
     // color: $primary;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background: white;
 }
 
 .content {

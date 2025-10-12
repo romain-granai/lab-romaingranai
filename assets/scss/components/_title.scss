@@ -9,4 +9,37 @@
     margin: 0;
     opacity: 0;
     visibility: hidden;
+    width: 100%;
+    text-align: center;
+
+    // &--is-small {
+
+    // }
+}
+
+.logo,
+.nav-trigger {
+    position: fixed;
+    top: 50%;
+    transform: translate3d(0, -50%, 0);
+    font-size: clamp(1.2rem,1vw,1.5rem);
+    
+    mix-blend-mode: exclusion;
+    color: white;
+    font-weight: normal;
+}
+
+.logo {
+    left: clamp(4rem, 4vw, 10rem);
+    z-index: 1000;
+}
+
+.nav-trigger {
+    right: clamp(4rem, 4vw, 10rem);
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    z-index: 250;
 }

@@ -6,5 +6,6 @@
 //@prepros-append vendor/gsap-split-text.js
 //@prepros-append vendor/gsap-scramble-text.js
 //@prepros-append vendor/swiper.js
+//@prepros-append vendor/p5.js
 
 //@prepros-append app.js
