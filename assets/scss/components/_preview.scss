@@ -1,17 +1,67 @@
 .preview {
-    width: 40vw;
+    width: min(40vw, 800px);
     aspect-ratio: 16/9;
     position: fixed;
     bottom: 2rem;
     right: 2rem;
-    background: red;
-    display: none;
+    // background: red;
+    overflow: clip;
+    border-radius: 1rem;
+    // display: none;
+    pointer-events: none;
+    // z-index: -10;
 
-    img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
+	img, video {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: none;
+	}
+
+    body:has(.grid-gallery--media) &{
+        display: none;
+    }
+}
+
+.show {
+	display: block!important;
+	mask: url(#gridMaskShow);
+	mask-type: luminance;
+}
+
+.hide {
+	mask: url(#gridMaskHide);
+	mask-type: luminance;
+	z-index: 10;
+}
+
+.svg-mask {
+	position: fixed;
+	top: 20px;
+	left: 20px;
+	width: 300px;
+	aspect-ratio: 16/9;
+    z-index: -100;
+    pointer-events: none;
+}
+
+.mask-rect {
+	stroke-width: .005;
+}
+
+.preview-text {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    pointer-events: none;
+    font-size: 3rem;
+    // mix-blend-mode: difference;
+    color: black;
+
+    .color-mode-dark {
+        color: yellow;
     }
 }

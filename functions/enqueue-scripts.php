@@ -50,3 +50,47 @@ add_action('wp_enqueue_scripts', function () {
   wp_enqueue_script('main', get_template_directory_uri() . '/assets/js/main.min.js', [], null, true);
   wp_enqueue_style('main', get_template_directory_uri() . '/assets/css/main.min.css', [], null);
 }, 20);
+
+// WordPress media grids: create lightweight first-frame previews for WebM files.
+add_action('wp_enqueue_media', function () {
+  if (!is_admin()) return;
+
+  $script_path = get_theme_file_path('/assets/js/media-library-video-preview.js');
+  $style_path  = get_theme_file_path('/assets/css/media-library-video-preview.css');
+
+  wp_enqueue_script(
+    'lab-romaingranai-media-library-video-preview',
+    get_theme_file_uri('/assets/js/media-library-video-preview.js'),
+    ['media-views'],
+    filemtime($script_path),
+    true
+  );
+
+  wp_enqueue_style(
+    'lab-romaingranai-media-library-video-preview',
+    get_theme_file_uri('/assets/css/media-library-video-preview.css'),
+    ['media-views'],
+    filemtime($style_path)
+  );
+});
+
+// ACF admin: show an inline preview instead of the generic icon for WebM files.
+add_action('acf/input/admin_enqueue_scripts', function () {
+  $script_path = get_theme_file_path('/assets/js/acf-video-preview.js');
+  $style_path  = get_theme_file_path('/assets/css/acf-video-preview.css');
+
+  wp_enqueue_script(
+    'lab-romaingranai-acf-video-preview',
+    get_theme_file_uri('/assets/js/acf-video-preview.js'),
+    ['acf-input'],
+    filemtime($script_path),
+    true
+  );
+
+  wp_enqueue_style(
+    'lab-romaingranai-acf-video-preview',
+    get_theme_file_uri('/assets/css/acf-video-preview.css'),
+    ['acf-input'],
+    filemtime($style_path)
+  );
+});

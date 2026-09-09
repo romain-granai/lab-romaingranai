@@ -1,5 +1,4 @@
 <?php
-
 add_action('init', function () {
   $labels = [
     'name'               => 'Projects',
@@ -16,7 +15,6 @@ add_action('init', function () {
     'not_found'          => 'No projects found.',
     'not_found_in_trash' => 'No projects found in Trash.',
   ];
-
   $args = [
     'labels'             => $labels,
     'public'             => true,
@@ -27,6 +25,30 @@ add_action('init', function () {
     'supports'           => ['title', 'editor', 'thumbnail', 'excerpt', 'revisions'],
     'hierarchical'       => false,
   ];
-
   register_post_type('project', $args);
+});
+
+add_action('init', function () {
+  $labels = [
+    'name'               => 'Types',
+    'singular_name'      => 'Type',
+    'menu_name'          => 'Types',
+    'all_items'          => 'All Types',
+    'parent_item'        => 'Parent Type',
+    'parent_item_colon'  => 'Parent Type:',
+    'edit_item'          => 'Edit Type',
+    'update_item'        => 'Update Type',
+    'add_new_item'       => 'Add New Type',
+    'new_item_name'      => 'New Type Name',
+    'search_items'       => 'Search Types',
+    'not_found'          => 'No types found.',
+  ];
+  register_taxonomy('type', ['project'], [
+    'labels'             => $labels,
+    'public'             => true,
+    'hierarchical'       => true,   // category-style: parent/child + checkbox UI
+    'show_in_rest'       => true,   // Gutenberg + REST API
+    'show_admin_column'  => true,
+    'rewrite'            => ['slug' => 'type', 'with_front' => false],
+  ]);
 });

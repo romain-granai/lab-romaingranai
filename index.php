@@ -1,6 +1,5 @@
 <?php get_header(); ?>
-    <h1 class="site-title">lab.romaingranai.xyz</h1>
-    <div class="curtain"></div>
+<main data-barba="container" data-barba-namespace="page">
     <div class="grid-gallery">
         <div class="grid-gallery__content-wrapper" >
             <div class="grid-gallery__scroll-content">
@@ -157,5 +156,6 @@
             </div>
         </div>
     </div>
+</main>
 
 <?php get_footer(); ?>

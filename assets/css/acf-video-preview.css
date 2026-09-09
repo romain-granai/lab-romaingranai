@@ -1,0 +1,40 @@
+.acf-file-uploader.lab-acf-has-video-preview .file-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 110px;
+  padding: 0;
+  overflow: hidden;
+  background: #111;
+}
+
+.acf-file-uploader.lab-acf-has-video-preview .file-info {
+  min-height: 82px;
+  margin-left: 110px;
+}
+
+.acf-file-uploader .lab-acf-video-preview {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  background: #111;
+  opacity: 0;
+}
+
+.acf-file-uploader.lab-acf-video-preview-is-ready .file-icon img {
+  visibility: hidden;
+}
+
+.acf-file-uploader.lab-acf-video-preview-is-ready .lab-acf-video-preview {
+  opacity: 1;
+}
+
+html[dir="rtl"] .acf-file-uploader.lab-acf-has-video-preview .file-info {
+  margin-right: 110px;
+  margin-left: 0;
+}

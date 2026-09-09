@@ -6,187 +6,90 @@ $args = array(
 	// 'orderby' => 'rand'
 );
 $projects = new WP_Query( $args ); ?>
-
 <?php if ( $projects->have_posts() ) : ?>
-
-<div class="grid-gallery grid-gallery--not-ready">
+<div class="grid-gallery grid-gallery--not-ready grid-gallery--text">
     <div class="grid-gallery__content-wrapper" >
         <div class="grid-gallery__scroll-content">
+        <?php while ( $projects->have_posts() ) : $projects->the_post();
+            $index = $projects->current_post + 1;
+            $id = get_the_ID();
+            $mediaType = get_field('preview_media') == 'video'? 'video' : 'img';
+            $media = get_field('preview_image');
+            $title = get_the_title();
+            $video = get_field('project_video');
+            $stacks = get_field('stacks');
+            $time = get_field('time');
+            $location = get_field('location');
+            $jsonUrl = add_query_arg(
+                array(
+                    'acf_format' => 'standard',
+                    '_fields'    => 'acf,content',
+                ),
+                rest_url( 'wp/v2/project/' . $id )
+            );
+            $color = sanitize_hex_color( get_field('color') ) ?: '#0000FF';
+            $types = get_the_terms( $id, 'type' );
+            $typeSlugs = array();
+            if ( $types && ! is_wp_error( $types ) ) {
+                foreach ( $types as $type ) {
+                    $typeSlugs[] = $type->slug;
+                }
+            }
+            if ( empty( $typeSlugs ) ) {
+                $typeSlugs[] = 'uncategorised';
+            }
+            $typeAttr = '[' . implode(', ', $typeSlugs) . ']';
 
-            <?php while ( $projects->have_posts() ) : $projects->the_post();
-                $index = $projects->current_post + 1;
-                $id = get_the_ID();
-                $mainImg = get_field('main_image');
-                $title = get_the_title();
-                $video = get_field('project_video');
-                $stacks = get_field('stacks');
-                $time = get_field('time');
-                $location = get_field('location');
-                $jsonUrl = get_site_url() . '/wp-json/wp/v2/project/'. $id .'?acf_format=standard';
-            ?>
+            // ACF Image fields include width/height directly; fall back to the
+            // attachment metadata when needed.
+            $mediaId     = ! empty( $media['ID'] ) ? absint( $media['ID'] ) : 0;
+            $mediaUrl    = $media['url'] ?? '';
+            $mediaWidth  = $media['width']  ?? null;
+            $mediaHeight = $media['height'] ?? null;
+            $imageSrc    = $mediaUrl;
+            $imageSrcset = '';
 
-            <div class="grid-gallery__item">
-                <a href="<?php echo $jsonUrl; ?>" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="<?php echo $index; ?>.&nbsp"><?php echo $title; ?></h2></a>
+            if ( ( ! $mediaWidth || ! $mediaHeight ) && $mediaId ) {
+                $attachmentMeta = wp_get_attachment_metadata( $mediaId );
+                if ( $attachmentMeta ) {
+                    $mediaWidth  = $attachmentMeta['width']  ?? $mediaWidth;
+                    $mediaHeight = $attachmentMeta['height'] ?? $mediaHeight;
+                }
+            }
+
+            if ( $mediaId ) {
+                $imageData = wp_get_attachment_image_src( $mediaId, 'large' );
+                if ( $imageData ) {
+                    $imageSrc    = $imageData[0];
+                    $mediaWidth  = $imageData[1];
+                    $mediaHeight = $imageData[2];
+                }
+
+                $imageSrcset = wp_get_attachment_image_srcset( $mediaId, 'large' ) ?: '';
+            }
+
+            $mediaWidth  = $mediaWidth  ?: 0;
+            $mediaHeight = $mediaHeight ?: 0;
+
+            if ( ! $imageSrcset && $imageSrc ) {
+                $imageSrcset = $imageSrc . ( $mediaWidth ? ' ' . $mediaWidth . 'w' : '' );
+            }
+        ?>
+            <div class="grid-gallery__item grid-gallery__item--text" style="--color:<?php echo esc_attr( $color ); ?>" data-type="<?php echo esc_attr($typeAttr); ?>">
+                <a href="<?php echo esc_url( $jsonUrl ); ?>" class="grid-gallery__link" title="<?php echo esc_attr( $title ); ?>" data-index="<?php echo esc_attr( $index ); ?>" data-type="<?php echo esc_attr( $mediaType ); ?>" data-barba-prevent="self">
+                    <h2 class="grid-gallery__item__title" data-i="<?php echo esc_attr( $index ); ?>.&nbsp"><?php echo esc_html( $title ); ?></h2>
+                    <?php if($media): ?>
+                        <div class="grid-gallery__media">
+                            <img data-src="<?php echo esc_url( $imageSrc ); ?>" data-srcset="<?php echo esc_attr( $imageSrcset ); ?>" sizes="(max-width: 768px) 100vw, (orientation: portrait) 100vw, (max-width: 1555px) 350px, (min-width: 3112px) 700px, 22.5vw" alt="<?php echo esc_attr( $media['alt'] ?? '' ); ?>" loading="lazy" decoding="async" width="<?php echo esc_attr( $mediaWidth ); ?>" height="<?php echo esc_attr( $mediaHeight ); ?>" style="--w:<?php echo esc_attr( $mediaWidth ); ?>; --h:<?php echo esc_attr( $mediaHeight ); ?>;">
+                        </div>
+                    <?php endif; ?>
+                </a>
                 <p class="grid-gallery__item__stacks"><?php echo $stacks; ?></p>
                 <span class="grid-gallery__item__year"><?php echo $time; ?></span>
                 <span class="grid-gallery__item__geo"><?php echo $location; ?></span>
-                <?php if($mainImg): 
-                    $url = $mainImg['sizes']['large'];
-                    $alt = $mainImg['alt']; 
-                ?>
-                    <img src="<?php echo $url; ?>" alt="<?php echo $alt; ?>" class="grid-gallery__img">
-                <?php endif; ?>
             </div>
-
             <?php endwhile; ?>
-
         </div>
     </div>
 </div>
-
 <?php endif; ?>
-
-<!-- <div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="2.&nbsp">Amet consectetur adipisicing</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2023 - 2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="3.&nbsp">Elit. Nostrum voluptas</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2019</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="4.&nbsp">Nisi facere corrupti</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2017</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="5.&nbsp">Optio quasi nobis quis</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="6.&nbsp">Iste doloribus repudiandae</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="7.&nbsp">Illum ducimus quam</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="8.&nbsp">Eaque, perspiciatis</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="9.&nbsp">Itaque deserunt ipsam</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="10.&nbsp">Aut accusamus</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="11.&nbsp">Lorem ipsum dolor sit amet</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="12.&nbsp">Consectetur adipisicing elit.</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="13.&nbsp">Unde recusandae velit</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="14.&nbsp">Esse cupiditate!</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="15.&nbsp">Ducimus nulla asperiores</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="16.&nbsp">Explicabo velit assumenda</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="17.&nbsp">Similique cumque</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="18.&nbsp">Doloribus architecto culpa</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="19.&nbsp">Provident</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="20.&nbsp">Omnis sunt quam, esse rem.</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="21.&nbsp">Ducimus nulla asperiores</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="22.&nbsp">Explicabo velit assumenda</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="23.&nbsp">Similique cumque</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="24.&nbsp">Doloribus architecto culpa</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div>
-<div class="grid-gallery__item">
-    <a href="#" class="grid-gallery__link"><h2 class="grid-gallery__item__title" data-i="25.&nbsp">Provident</h2></a>
-    <p class="grid-gallery__item__stacks">html, css, javascript</p>
-    <span class="grid-gallery__item__year">2024</span>
-    <span class="grid-gallery__item__geo">51.5072° N, 0.1276° W</span>
-</div> -->

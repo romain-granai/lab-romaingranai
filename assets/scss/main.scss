@@ -1,10 +1,10 @@
 @import "vendor/_normalize";
-@import "vendor/_swiper";
 
 @import "base/_variables";
 @import "base/_mixins";
 @import "base/_helpers";
 @import "base/_typography";
+@import "base/page-transition";
 
 @import "components/_topbar";
 @import "components/_title";
@@ -13,6 +13,7 @@
 @import "components/_grid-gallery";
 @import "components/_preview";
 @import "components/_slider";
+@import "components/_big-nav";
+@import "components/_info.scss";
 
 @import "_app";
-

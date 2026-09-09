@@ -1,14 +1,23 @@
 body {
-    // &.color-mode-dark {
-    //     --bg-color: black;
-    //     --txt-color: white;
-    // }
-    // &.color-mode-light {
-    //     --bg-color: white;
-    //     --txt-color: black;
-    // }
+    &.color-mode-dark {
+        --bg-color: black;
+        --txt-color: white;
+    }
+    &.color-mode-light {
+        --bg-color: white;
+        --txt-color: black;
+    }
 
-    // background-color: var(--bg-color);
-    // color: var(--txt-color);
-    // transition: all .3s ease-in-out;
+    background-color: var(--bg-color);
+    color: var(--txt-color);
+    transition: all .2s ease-in-out;
+
+    &:has(.nav-btn--color-mode:hover) {
+        *:not(:is(.big-nav-item , .big-nav-item *, .grid-gallery__content-wrapper)) {
+            transition: all .4s ease-in-out!important;
+            transition-property: all!important;
+            transition-duration: .4s!important;
+            transition-timing-function: ease-in-out!important;
+        }
+    }
 }

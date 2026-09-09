@@ -1,6 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap');
 
+@font-face {
+    font-family: 'OPS Cubic Trial';
+    src: url('../fonts/OPSCubic-Bold.woff2') format('woff2'),
+        url('../fonts/OPSCubic-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OPS Cubic Trial';
+    src: url('../fonts/OPSCubic-BoldItalic.woff2') format('woff2'),
+        url('../fonts/OPSCubic-BoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OPS Cubic Trial';
+    src: url('../fonts/OPSCubic-Italic.woff2') format('woff2'),
+        url('../fonts/OPSCubic-Italic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OPS Cubic Trial';
+    src: url('../fonts/OPSCubic-Regular.woff2') format('woff2'),
+        url('../fonts/OPSCubic-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -16,6 +52,8 @@ html {
 body {
     // font-family: $font-text;
     font-family: "Azeret Mono", monospace;
+    // font-family: 'OPS Cubic Trial';
+    // font-family: Helvetica Neue, Arial, sans-serif;
     font-weight: 200;
     // @include fs-sm;
     line-height: 1.25;
